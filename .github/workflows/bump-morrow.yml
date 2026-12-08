@@ -20,7 +20,7 @@ jobs:
           GH_TOKEN: ${{ secrets.MORROW_BUMP_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::Secret MORROW_BUMP_TOKEN is not set; Morrow will catch up on its hourly run."
+            echo "::error::Secret MORROW_BUMP_TOKEN is not set, so Morrow was not asked to bump this submodule. Set it and run Bump Morrow again."
             exit 1
           fi
           gh api repos/GuptaSoujanya/Morrow/dispatches \
