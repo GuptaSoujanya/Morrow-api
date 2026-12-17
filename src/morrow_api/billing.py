@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from typing import Literal
 from uuid import UUID
 
 import stripe
@@ -19,7 +20,7 @@ class Checkout(StrictModel):
 
 
 class AccountSettings(StrictModel):
-    ai_provider: str = Field(pattern=r"^(claude|kiro)$")
+    ai_provider: Literal["claude", "kiro", "grok"]
 
 
 class UserAccess(StrictModel):
@@ -91,7 +92,7 @@ def billing_router(settings, pool):
         return {
             "ai_provider": data.ai_provider,
             "connected": False,
-            "message": "Preference saved. Your Claude or Kiro subscription is separate.",
+            "message": "Preference saved. No AI session was connected. Your AI subscription is separate.",
         }
 
     @router.get("/modules/{module}")

@@ -21,7 +21,7 @@ For the first 100 users, use the [Firebase setup guide](FIREBASE_SETUP.md). It c
 - Razorpay subscription Checkout, owned subscription status, payment reconciliation, and end-of-period cancellation. Signed webhooks and server-fetched paid invoices/captured payments determine access; authorization alone does not unlock modules.
 - A same-origin integration with the existing dashboard for signup, login, profiles, files, pricing, account settings, and administration.
 
-The resume, research, learning, automation, outreach, and insights modules have plan gates and storage APIs, but their legacy workflows have **not yet been migrated to individual user runtimes**. Legacy shared workflows remain restricted to the configured workspace owner. Claude/Kiro selection saves a preference; it does not connect an AI session. Keep payments in test mode until the advertised paid workflows are ready.
+The resume, research, learning, automation, outreach, and insights modules have plan gates and storage APIs, but their legacy workflows have **not yet been migrated to individual user runtimes**. Legacy shared workflows remain restricted to the configured workspace owner. Selecting Claude, Kiro, or Grok saves an account preference; it does not connect an AI session. Keep payments in test mode until the advertised paid workflows are ready.
 
 ## Simple starting plans
 
@@ -31,7 +31,7 @@ The resume, research, learning, automation, outreach, and insights modules have 
 | Plus | ₹499 | Free + resume studio, research, learning |
 | Pro | ₹999 | Plus + automations, outreach, insights |
 
-Every user supplies their own Claude or Kiro subscription. No AI subscription or credits are bundled. Administrators have all module permissions. They can edit plan names, descriptions, included modules, and matching provider plan/price IDs. The monetary defaults are seeded in the database; changing a price requires a deliberate database migration and a matching new provider plan/price.
+Every user supplies their own AI subscription. No AI subscription or credits are bundled. Administrators have all module permissions. They can edit plan names, descriptions, included modules, and matching provider plan/price IDs. The monetary defaults are seeded in the database; changing a price requires a deliberate database migration and a matching new provider plan/price.
 
 Administrator-assigned plans override subscription entitlements. Editing access does not cancel billing. Razorpay renewals can be cancelled in Plans & billing; Stripe customers use its billing portal. Expired paid access falls back to Free. Existing private files remain available after a downgrade.
 

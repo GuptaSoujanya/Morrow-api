@@ -30,6 +30,22 @@ def test_authentication_and_revocation(setup):
     assert client.get("/api/v1/me", headers=headers).status_code == 401
 
 
+def test_account_provider_preference(setup):
+    client = setup["client"]
+    headers = auth(setup)
+    path = "/api/v1/account/settings"
+    for provider in ("kiro", "claude", "grok"):
+        saved = client.put(path, headers=headers, json={"ai_provider": provider})
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["ai_provider"] == provider
+        assert saved.json()["connected"] is False
+        assert client.get("/api/v1/me", headers=headers).json()["ai_provider"] == provider
+
+    rejected = client.put(path, headers=headers, json={"ai_provider": "other"})
+    assert rejected.status_code == 422
+    assert client.get("/api/v1/me", headers=headers).json()["ai_provider"] == "grok"
+
+
 def test_cookie_csrf_and_origin(setup):
     client = setup["client"]
     auth(setup)
